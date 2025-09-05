@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GA4 Integration - Click Engine</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .ga4-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .connection-card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-connected { background-color: #28a745; }
+        .status-error { background-color: #dc3545; }
+        .status-pending { background-color: #ffc107; }
+        
+        .account-list {
+            display: grid;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        
+        .account-item {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .account-info h4 {
+            margin: 0 0 8px 0;
+            color: #333;
+        }
+        
+        .account-info p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .account-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+        
+        .sync-logs {
+            max-height: 400px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 16px;
+        }
+        
+        .log-entry {
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        
+        .log-success { background-color: #d4edda; color: #155724; }
+        .log-error { background-color: #f8d7da; color: #721c24; }
+        .log-info { background-color: #e3f2fd; color: #1976d2; }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .metric-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        
+        .conversion-path {
+            background: white;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .path-step {
+            display: flex;
+            align-items: center;
+            margin: 12px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            font-size: 18px;
+        }
+        
+        .step-details h4 {
+            margin: 0 0 4px 0;
+            color: #333;
+        }
+        
+        .step-details p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: #666;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="ga4-container">
+        <h1>🔗 Google Analytics 4 Integration</h1>
+        <p>Connect and manage your GA4 accounts for advanced user behavior tracking and conversion path analysis.</p>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('accounts')">Accounts</button>
+            <button class="tab" onclick="showTab('dashboard')">Dashboard</button>
+            <button class="tab" onclick="showTab('conversion-paths')">Conversion Paths</button>
+            <button class="tab" onclick="showTab('settings')">Settings</button>
+        </div>
+        
+        <!-- Accounts Tab -->
+        <div id="accounts" class="tab-content active">
+            <div class="connection-card">
+                <h2>GA4 Account Connection</h2>
+                <p>Connect your Google Analytics 4 account to start tracking user behavior and conversion paths.</p>
+                
+                <div style="margin: 20px 0;">
+                    <button id="connectGA4" class="btn btn-primary" style="margin-right: 10px;">
+                        Connect GA4 Account
+                    </button>
+                    <button id="refreshAccounts" class="btn btn-secondary">
+                        <span class="loading-spinner" id="refreshSpinner" style="display: none;"></span>
+                        Refresh Accounts
+                    </button>
+                </div>
+                
+                <div id="accountsList" class="account-list">
+                    <!-- Accounts will be loaded here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value" id="totalAccounts">-</div>
+                    <div class="metric-label">Connected Accounts</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="activeAccounts">-</div>
+                    <div class="metric-label">Active Accounts</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="successfulSyncs">-</div>
+                    <div class="metric-label">Successful Syncs (24h)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="syncErrors">-</div>
+                    <div class="metric-label">Sync Errors</div>
+                </div>
+            </div>
+            
+            <div class="connection-card">
+                <h3>Recent Sync Activity</h3>
+                <div id="syncLogs" class="sync-logs">
+                    <!-- Sync logs will be loaded here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Conversion Paths Tab -->
+        <div id="conversion-paths" class="tab-content">
+            <div class="connection-card">
+                <h3>Sample User Conversion Path</h3>
+                <p>Example of tracked user journey from ad click to conversion:</p>
+                
+                <div class="conversion-path">
+                    <h4>User: Zhang Manager (Demo)</h4>
+                    
+                    <div class="path-step">
+                        <div class="step-icon">🎯</div>
+                        <div class="step-details">
+                            <h4>Google Ad Click</h4>
+                            <p>2025-10-15 09:23 - Keyword: "project management software"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="path-step">
+                        <div class="step-icon">👁️</div>
+                        <div class="step-details">
+                            <h4>Landing Page View</h4>
+                            <p>2025-10-15 09:25 - 4min 32sec stay time</p>
+                        </div>
+                    </div>
+                    
+                    <div class="path-step">
+                        <div class="step-icon">📝</div>
+                        <div class="step-details">
+                            <h4>User Registration</h4>
+                            <p>2025-10-15 14:17 - IT industry, 50-100 person team</p>
+                        </div>
+                    </div>
+                    
+                    <div class="path-step">
+                        <div class="step-icon">🔐</div>
+                        <div class="step-details">
+                            <h4>First Login Activation</h4>
+                            <p>2025-10-17 10:45 - 2 days after registration</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert">
+                    <h4>📊 Real Conversion Path Tracking Available</h4>
+                    <p>Once you connect your GA4 account, you'll see real user conversion paths with detailed timestamps, UTM parameters, and behavioral data automatically synced from Google Analytics.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings Tab -->
+        <div id="settings" class="tab-content">
+            <div class="connection-card">
+                <h3>Sync Settings</h3>
+                <p>Configure how often data should be synchronized from GA4.</p>
+                
+                <div style="margin: 20px 0;">
+                    <label style="display: block; margin-bottom: 10px;">
+                        <strong>Sync Frequency:</strong>
+                    </label>
+                    <select style="padding: 8px; width: 200px;">
+                        <option value="hourly">Every Hour</option>
+                        <option value="daily" selected>Daily</option>
+                        <option value="manual">Manual Only</option>
+                    </select>
+                </div>
+                
+                <div style="margin: 20px 0;">
+                    <button class="btn btn-primary" onclick="triggerFullSync()">
+                        Trigger Full Sync Now
+                    </button>
+                    <button class="btn btn-secondary" onclick="performHealthCheck()">
+                        Run Health Check
+                    </button>
+                </div>
+                
+                <div id="healthCheckResults" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab content and mark tab as active
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAccounts();
+            loadDashboard();
+            
+            // Set up event listeners
+            document.getElementById('connectGA4').addEventListener('click', connectGA4);
+            document.getElementById('refreshAccounts').addEventListener('click', refreshAccounts);
+        });
+
+        async function connectGA4() {
+            try {
+                const response = await fetch('/api/v1/ga4/accounts/auth/url');
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Open GA4 OAuth window
+                    window.open(data.data.authUrl, 'ga4_oauth', 'width=600,height=700');
+                    
+                    // Listen for OAuth completion
+                    window.addEventListener('message', function(event) {
+                        if (event.data.type === 'GA4_OAUTH_SUCCESS') {
+                            showMessage('GA4 account connected successfully!', 'success');
+                            loadAccounts();
+                            loadDashboard();
+                        }
+                    });
+                } else {
+                    showMessage('Failed to get authorization URL', 'error');
+                }
+            } catch (error) {
+                console.error('Error connecting GA4:', error);
+                showMessage('Error connecting to GA4: ' + error.message, 'error');
+            }
+        }
+
+        async function refreshAccounts() {
+            const spinner = document.getElementById('refreshSpinner');
+            spinner.style.display = 'inline-block';
+            
+            try {
+                await loadAccounts();
+                await loadDashboard();
+                showMessage('Accounts refreshed successfully', 'success');
+            } catch (error) {
+                showMessage('Error refreshing accounts: ' + error.message, 'error');
+            } finally {
+                spinner.style.display = 'none';
+            }
+        }
+
+        async function loadAccounts() {
+            try {
+                const response = await fetch('/api/v1/ga4/accounts');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayAccounts(data.data);
+                } else {
+                    showMessage('Failed to load accounts', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading accounts:', error);
+                showMessage('Error loading accounts: ' + error.message, 'error');
+            }
+        }
+
+        function displayAccounts(accounts) {
+            const container = document.getElementById('accountsList');
+            
+            if (accounts.length === 0) {
+                container.innerHTML = '<p>No GA4 accounts connected. Click "Connect GA4 Account" to get started.</p>';
+                return;
+            }
+            
+            container.innerHTML = accounts.map(account => `
+                <div class="account-item">
+                    <div class="account-info">
+                        <h4>
+                            <span class="status-indicator ${getStatusClass(account.sync_status)}"></span>
+                            ${account.account_name}
+                        </h4>
+                        <p>Property ID: ${account.property_id}</p>
+                        <p>Status: ${account.sync_status} | Last Sync: ${formatDate(account.last_sync_at)}</p>
+                    </div>
+                    <div class="account-actions">
+                        <button class="btn btn-sm btn-primary" onclick="testConnection(${account.id})">
+                            Test Connection
+                        </button>
+                        <button class="btn btn-sm btn-secondary" onclick="syncAccount(${account.id})">
+                            Sync Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function loadDashboard() {
+            try {
+                const response = await fetch('/api/v1/ga4/config/dashboard');
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateDashboard(data.data);
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        function updateDashboard(dashboardData) {
+            // Update metrics
+            document.getElementById('totalAccounts').textContent = dashboardData.accounts.total_accounts || '0';
+            document.getElementById('activeAccounts').textContent = dashboardData.accounts.active_accounts || '0';
+            
+            const successfulSyncs = dashboardData.recent_syncs.filter(s => s.sync_status === 'success').length;
+            document.getElementById('successfulSyncs').textContent = successfulSyncs;
+            document.getElementById('syncErrors').textContent = dashboardData.failed_syncs.length;
+            
+            // Update sync logs
+            displaySyncLogs(dashboardData.recent_syncs);
+        }
+
+        function displaySyncLogs(logs) {
+            const container = document.getElementById('syncLogs');
+            
+            if (logs.length === 0) {
+                container.innerHTML = '<p>No recent sync activity.</p>';
+                return;
+            }
+            
+            container.innerHTML = logs.slice(0, 10).map(log => `
+                <div class="log-entry log-${log.sync_status}">
+                    [${formatDate(log.start_time)}] ${log.account_name || 'Unknown'}: ${log.sync_type} - ${log.sync_status}
+                    ${log.records_processed ? `(${log.records_processed} records)` : ''}
+                </div>
+            `).join('');
+        }
+
+        async function testConnection(accountId) {
+            try {
+                showMessage('Testing connection...', 'info');
+                const response = await fetch(`/api/v1/ga4/accounts/${accountId}/test`);
+                const data = await response.json();
+                
+                if (data.success && data.data.success) {
+                    showMessage('Connection test successful!', 'success');
+                } else {
+                    showMessage('Connection test failed: ' + data.data.message, 'error');
+                }
+            } catch (error) {
+                showMessage('Error testing connection: ' + error.message, 'error');
+            }
+        }
+
+        async function syncAccount(accountId) {
+            try {
+                showMessage('Starting account sync...', 'info');
+                const response = await fetch(`/api/v1/ga4/config/sync/${accountId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({})
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage('Sync started successfully!', 'success');
+                    // Refresh data after a delay
+                    setTimeout(() => {
+                        loadAccounts();
+                        loadDashboard();
+                    }, 3000);
+                } else {
+                    showMessage('Sync failed: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('Error starting sync: ' + error.message, 'error');
+            }
+        }
+
+        async function triggerFullSync() {
+            try {
+                showMessage('Triggering full sync for all accounts...', 'info');
+                const response = await fetch('/api/v1/ga4/config/sync-all', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage(`Full sync started for ${data.data.accounts_processed} accounts`, 'success');
+                } else {
+                    showMessage('Full sync failed: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('Error triggering full sync: ' + error.message, 'error');
+            }
+        }
+
+        async function performHealthCheck() {
+            try {
+                showMessage('Running health check...', 'info');
+                const response = await fetch('/api/v1/ga4/config/health-check');
+                const data = await response.json();
+                
+                const resultsDiv = document.getElementById('healthCheckResults');
+                
+                if (data.success) {
+                    const health = data.data;
+                    resultsDiv.innerHTML = `
+                        <div class="card">
+                            <h4>Health Check Results</h4>
+                            <p><strong>Active Accounts:</strong> ${health.accounts.active}/${health.accounts.total}</p>
+                            <p><strong>Sync Success Rate:</strong> ${health.sync_health.last_24h_success_rate.toFixed(1)}%</p>
+                            <p><strong>Issues Found:</strong> ${health.issues.length}</p>
+                            ${health.issues.length > 0 ? '<p><strong>Issues:</strong><ul>' + health.issues.map(issue => `<li>${issue.message}</li>`).join('') + '</ul></p>' : ''}
+                        </div>
+                    `;
+                    showMessage('Health check completed', 'success');
+                } else {
+                    showMessage('Health check failed: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('Error running health check: ' + error.message, 'error');
+            }
+        }
+
+        // Utility functions
+        function getStatusClass(status) {
+            switch (status) {
+                case 'success': return 'status-connected';
+                case 'error': return 'status-error';
+                default: return 'status-pending';
+            }
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'Never';
+            return new Date(dateString).toLocaleString();
+        }
+
+        function showMessage(message, type) {
+            // Create message div
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.textContent = message;
+            
+            // Style based on type
+            const styles = {
+                success: { background: '#d4edda', border: '#c3e6cb', color: '#155724' },
+                error: { background: '#f8d7da', border: '#f5c6cb', color: '#721c24' },
+                info: { background: '#d1ecf1', border: '#bee5eb', color: '#0c5460' }
+            };
+            
+            const style = styles[type] || styles.info;
+            messageDiv.style.cssText = `
+                background: ${style.background};
+                border: 1px solid ${style.border};
+                color: ${style.color};
+                padding: 12px;
+                border-radius: 4px;
+                margin: 16px 0;
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 1000;
+                min-width: 300px;
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

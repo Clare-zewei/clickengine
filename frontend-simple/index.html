@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Engine - Marketing Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🚀 Click Engine</h1>
+            <p>Marketing Analytics System - Phase 1</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#campaigns" class="nav-link">Campaigns</a></li>
+                <li><a href="#channels" class="nav-link">Marketing Channels</a></li>
+                <li><a href="analytics.html" class="nav-link">Analytics Reports</a></li>
+                <li><a href="ga4.html" class="nav-link">GA4 Integration</a></li>
+                <li><a href="funnel.html" class="nav-link">Funnel Analysis</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <h2>Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Campaigns</h3>
+                    <div class="stat-value" id="totalCampaigns">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Campaigns</h3>
+                    <div class="stat-value" id="activeCampaigns">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Budget</h3>
+                    <div class="stat-value" id="totalBudget">$0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Spent</h3>
+                    <div class="stat-value" id="totalSpent">$0</div>
+                </div>
+            </div>
+
+            <!-- Basic Analytics Charts -->
+            <div class="charts-section">
+                <h3>📊 Basic Analytics - Phase 2</h3>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h4>Campaign Status Distribution</h4>
+                        <div id="campaignStatusChart" class="chart-placeholder">
+                            Click "Refresh Charts" to load campaign status data
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h4>Channel Budget Distribution</h4>
+                        <div id="channelBudgetChart" class="chart-placeholder">
+                            Click "Refresh Charts" to load channel budget data
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h4>Recent Campaign Activity</h4>
+                    <div id="campaignActivityChart" class="chart-placeholder">
+                        Click "Refresh Charts" to load recent activity data
+                    </div>
+                </div>
+                <div class="chart-actions">
+                    <button id="refreshCharts" class="btn btn-primary">Refresh Charts</button>
+                    <button id="exportChartData" class="btn btn-secondary">Export Data</button>
+                </div>
+            </div>
+
+            <div class="info-cards">
+                <div class="card">
+                    <h3>✅ Phase 1 Complete</h3>
+                    <ul>
+                        <li>Docker Compose environment setup</li>
+                        <li>PostgreSQL database with core tables</li>
+                        <li>RESTful API framework with Node.js</li>
+                        <li>Basic frontend application</li>
+                        <li>Logging system implementation</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>✅ Phase 3 Complete - GA4 Integration</h3>
+                    <ul>
+                        <li>Google Analytics 4 OAuth2 connection</li>
+                        <li>Automated data synchronization</li>
+                        <li>User conversion path tracking</li>
+                        <li>UTM parameter association</li>
+                        <li>Real-time sync monitoring</li>
+                    </ul>
+                    <p style="margin-top: 12px;">
+                        <a href="ga4.html" class="btn btn-primary" style="display: inline-block; padding: 8px 16px; background: #667eea; color: white; text-decoration: none; border-radius: 4px;">
+                            Configure GA4 Integration →
+                        </a>
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>✅ Phase 4 Complete - Funnel Analysis</h3>
+                    <ul>
+                        <li>Conversion funnel visualization</li>
+                        <li>Drop-off point identification</li>
+                        <li>Channel comparison analysis</li>
+                        <li>Time trend analysis with anomaly detection</li>
+                        <li>Interactive funnel configuration</li>
+                    </ul>
+                    <p style="margin-top: 12px;">
+                        <a href="funnel.html" class="btn btn-primary" style="display: inline-block; padding: 8px 16px; background: #667eea; color: white; text-decoration: none; border-radius: 4px;">
+                            Access Funnel Analysis →
+                        </a>
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>✅ Phase 5 Complete - Analytics Reports & Decision Support</h3>
+                    <ul>
+                        <li>Real-time marketing ROI dashboard</li>
+                        <li>Channel performance rankings and recommendations</li>
+                        <li>Automated anomaly detection and alerts</li>
+                        <li>AI-powered optimization recommendations</li>
+                        <li>Professional report exports (PDF/Excel)</li>
+                    </ul>
+                    <p style="margin-top: 12px;">
+                        <a href="analytics.html" class="btn btn-primary" style="display: inline-block; padding: 8px 16px; background: #667eea; color: white; text-decoration: none; border-radius: 4px;">
+                            Access Analytics Dashboard →
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Campaigns Page -->
+        <div id="campaigns" class="page">
+            <h2>Marketing Campaigns</h2>
+            
+            <!-- Campaign Form -->
+            <div class="campaign-form-section">
+                <h3 id="formTitle">Create New Campaign</h3>
+                <form id="campaignForm" class="campaign-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="campaignName">Campaign Name *</label>
+                            <input type="text" id="campaignName" name="campaign_name" required maxlength="200">
+                        </div>
+                        <div class="form-group">
+                            <label for="channelSelect">Marketing Channel *</label>
+                            <select id="channelSelect" name="channel_id" required>
+                                <option value="">Select Channel</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="budget">Budget ($)</label>
+                            <input type="number" id="budget" name="budget" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="primaryGoal">Primary Goal</label>
+                            <select id="primaryGoal" name="primary_goal">
+                                <option value="">Select Goal</option>
+                                <option value="registration">Registration</option>
+                                <option value="conversion">Conversion</option>
+                                <option value="awareness">Awareness</option>
+                                <option value="engagement">Engagement</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate" name="start_date">
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" id="endDate" name="end_date">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status" name="status">
+                                <option value="draft">Draft</option>
+                                <option value="active">Active</option>
+                                <option value="paused">Paused</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="actualSpend">Actual Ad Spend ($)</label>
+                            <input type="number" id="actualSpend" name="actual_ad_spend" min="0" step="0.01">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <span id="submitBtnText">Create Campaign</span>
+                        </button>
+                        <button type="button" id="cancelForm" class="btn btn-secondary">Cancel</button>
+                        <button type="button" id="resetForm" class="btn btn-secondary">Reset</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Campaign Management Actions -->
+            <div class="page-actions">
+                <button id="loadCampaigns" class="btn btn-primary">Load Campaigns</button>
+                <button id="createTestCampaign" class="btn btn-secondary">Create Test Campaign</button>
+                <button id="toggleFormView" class="btn btn-outline">Toggle Form View</button>
+            </div>
+            
+            <!-- Campaigns Table -->
+            <div id="campaignsTable" class="table-container">
+                <p>Click "Load Campaigns" to view campaign data from the API</p>
+            </div>
+        </div>
+
+        <!-- Marketing Channels Page -->
+        <div id="channels" class="page">
+            <h2>Marketing Channels Management</h2>
+            
+            <!-- Channel Form -->
+            <div class="channel-form-section">
+                <h3 id="channelFormTitle">Create New Channel</h3>
+                <form id="channelForm" class="campaign-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="channelName">Channel Name *</label>
+                            <input type="text" id="channelName" name="name" required maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="channelDescription">Description</label>
+                            <input type="text" id="channelDescription" name="description" maxlength="200">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="channelStatus">Status</label>
+                            <select id="channelStatus" name="is_active">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <!-- Empty column for balance -->
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <span id="channelSubmitBtnText">Create Channel</span>
+                        </button>
+                        <button type="button" id="cancelChannelForm" class="btn btn-secondary">Cancel</button>
+                        <button type="button" id="resetChannelForm" class="btn btn-secondary">Reset</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Channel Management Actions -->
+            <div class="page-actions">
+                <button id="loadChannels" class="btn btn-primary">Load Channels</button>
+                <button id="toggleChannelFormView" class="btn btn-outline">Show Form</button>
+            </div>
+            
+            <!-- Channels Table -->
+            <div id="channelsTable" class="table-container">
+                <p>Click "Load Channels" to view marketing channels data from the API</p>
+            </div>
+        </div>
+
+        <!-- Analytics Page -->
+        <div id="analytics" class="page">
+            <h2>Analytics</h2>
+            <div class="alert">
+                <h3>📊 Analytics Dashboard Coming Soon</h3>
+                <p>The analytics dashboard will be available in Phase 2, featuring detailed campaign performance metrics, conversion tracking, and ROI analysis.</p>
+            </div>
+            <div class="card">
+                <h3>Planned Analytics Features</h3>
+                <ul>
+                    <li>Campaign performance tracking</li>
+                    <li>User conversion path analysis</li>
+                    <li>ROI calculations and optimization suggestions</li>
+                    <li>Channel comparison and attribution</li>
+                    <li>Real-time campaign monitoring</li>
+                    <li>Custom date range filtering</li>
+                    <li>Export reports in various formats</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Click Engine - TeamTurbo Marketing Analytics System</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
