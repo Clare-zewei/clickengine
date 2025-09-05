@@ -1462,6 +1462,518 @@
             background: #4CAF50;
         }
 
+        /* Preview Styles */
+        .funnel-preview {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .preview-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .preview-header h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .preview-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .preview-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .preview-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .preview-step-number {
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .preview-step-content {
+            flex: 1;
+        }
+
+        .preview-step-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .preview-step-event {
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .preview-step-desc {
+            color: #666;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        .preview-arrow {
+            font-size: 1.5rem;
+            color: #667eea;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+
+        .preview-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .preview-summary p {
+            margin: 8px 0;
+            color: #333;
+        }
+
+        .preview-summary strong {
+            color: #667eea;
+        }
+
+        /* Enhanced Preview Styles */
+        .preview-empty {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            border: 2px dashed #ccc;
+        }
+
+        .preview-empty-icon {
+            font-size: 3rem;
+            margin-top: 20px;
+            opacity: 0.6;
+        }
+
+        .preview-flow-diagram {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            margin: 20px 0;
+        }
+
+        .preview-step-flow {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .preview-step-visual {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .preview-step-icon {
+            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .preview-step-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .preview-step-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .preview-step-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .preview-step-event {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .event-type {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .event-category {
+            background: #e9ecef;
+            color: #6c757d;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .preview-flow-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .arrow-line {
+            width: 2px;
+            height: 25px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+
+        .arrow-head {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-top: -5px;
+        }
+
+        .preview-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .preview-metric {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .preview-metric:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .preview-metric.warning {
+            border-color: #ffc107;
+            background: #fff9e6;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .preview-metric.warning .metric-value {
+            color: #ff9800;
+        }
+
+        .metric-label {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 12px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .template-badge {
+            background: #28a745;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .event-list {
+            color: #667eea;
+            font-family: monospace;
+            font-size: 0.9rem;
+            max-width: 60%;
+            text-align: right;
+        }
+
+        .summary-warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #ffc107;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Clean Step Card Design */
+        .clean-step-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .clean-step-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+        }
+
+        .clean-step-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .step-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .step-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .drag-handle {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: grab;
+            font-size: 1rem;
+            transition: background 0.2s ease;
+        }
+
+        .drag-handle:hover {
+            background: #5a6268;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        .delete-step {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+
+        .delete-step:hover {
+            background: #c82333;
+        }
+
+        .clean-step-body {
+            padding: 20px;
+        }
+
+        .step-field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .step-field-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .clean-input, .clean-select {
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+        }
+
+        .clean-input:focus, .clean-select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .category-readonly {
+            background: #f8f9fa !important;
+            color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .clean-select {
+            cursor: pointer;
+        }
+
+        /* Mobile responsive design for step cards */
+        @media (max-width: 768px) {
+            .step-field-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .clean-step-header {
+                padding: 12px 15px;
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .clean-step-body {
+                padding: 15px;
+            }
+            
+            .step-controls {
+                justify-content: center;
+            }
+        }
+
+        /* Add Step Button Enhancement */
+        .add-step-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .add-step-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .add-step-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .add-step-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Drag and Drop Visual Feedback */
+        .clean-step-card.dragging {
+            opacity: 0.5 !important;
+            transform: rotate(3deg);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .clean-step-card.drag-over {
+            border-color: #28a745 !important;
+            background: #f8fff9;
+            transform: scale(1.02);
+        }
+
+        .clean-step-card.drag-over::before {
+            content: "Drop here to reorder";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .clean-step-card {
+            position: relative;
+            cursor: move;
+        }
+
+        .clean-step-card:hover .drag-handle {
+            background: #5a6268;
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .config-step-container {
@@ -1491,6 +2003,20 @@
             .step-nav-btn {
                 width: 100%;
                 justify-content: center;
+            }
+
+            .preview-steps {
+                gap: 10px;
+            }
+
+            .preview-step {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .preview-arrow {
+                transform: rotate(90deg);
+                margin: 5px 0;
             }
         }
 
@@ -2005,9 +2531,9 @@
                     <div id="stepsBuilder">
                         <div style="text-align: center; color: #999; font-style: italic;">No steps added yet. Click "Add Step" to begin.</div>
                     </div>
-                    <button class="add-step-btn" onclick="addStep()">
-                        <span>+</span> Add Step
-                    </button>
+                    <div class="add-step-container">
+                        <button class="add-step-btn" onclick="addStep()">+ Add Step</button>
+                    </div>
                 </div>
 
                 <div class="step-navigation">
@@ -2041,127 +2567,6 @@
                 </div>
             </div>
 
-            <div id="configuration-content">
-                <div class="funnel-builder">
-                    <h3>🔧 Create Custom Funnel</h3>
-                    
-                    <!-- Basic Funnel Info -->
-                    <div class="builder-section">
-                        <h4>Basic Information</h4>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="funnelName">Funnel Name *</label>
-                                <input type="text" id="funnelName" class="form-input" placeholder="Enter funnel name" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="funnelDescription">Description</label>
-                                <textarea id="funnelDescription" class="form-input" placeholder="Describe this funnel" rows="2"></textarea>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Funnel Steps Builder -->
-                    <div class="builder-section">
-                        <h4>Funnel Steps Configuration</h4>
-                        <div class="steps-builder" id="stepsBuilder">
-                            <!-- Steps will be added dynamically -->
-                        </div>
-                        <div class="step-actions">
-                            <button type="button" id="addStepBtn" class="btn-secondary">+ Add Step</button>
-                            <button type="button" id="previewFunnelBtn" class="btn-outline">Preview Funnel</button>
-                        </div>
-                    </div>
-
-                    <!-- Interactive Template Options -->
-                    <div class="builder-section">
-                        <h4>Quick Start Templates - Choose Your Funnel Type</h4>
-                        <div class="templates-grid">
-                            <div class="template-card" data-template="ecommerce">
-                                <div class="template-header">
-                                    <div class="template-icon">🛒</div>
-                                    <div>
-                                        <div class="template-title">E-commerce Flow</div>
-                                        <div class="template-flow">Product → Cart → Checkout</div>
-                                        <div class="template-meta">
-                                            <span>4 steps</span> • <span>High conversion</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="template-description">
-                                    Perfect for online stores tracking the complete purchase journey from product discovery to order completion.
-                                </div>
-                                <button class="template-button" onclick="selectTemplate('ecommerce')">Use Template</button>
-                            </div>
-
-                            <div class="template-card" data-template="lead">
-                                <div class="template-header">
-                                    <div class="template-icon">📧</div>
-                                    <div>
-                                        <div class="template-title">Lead Generation</div>
-                                        <div class="template-flow">Content → Form → Subscribe</div>
-                                        <div class="template-meta">
-                                            <span>3 steps</span> • <span>Medium conversion</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="template-description">
-                                    Ideal for content marketing campaigns focusing on email list building and lead nurturing.
-                                </div>
-                                <button class="template-button" onclick="selectTemplate('lead')">Use Template</button>
-                            </div>
-
-                            <div class="template-card" data-template="onboarding">
-                                <div class="template-header">
-                                    <div class="template-icon">📱</div>
-                                    <div>
-                                        <div class="template-title">App Onboarding</div>
-                                        <div class="template-flow">Install → Register → Activate</div>
-                                        <div class="template-meta">
-                                            <span>5 steps</span> • <span>Variable conversion</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="template-description">
-                                    Track user journey from app installation to first meaningful interaction and feature adoption.
-                                </div>
-                                <button class="template-button" onclick="selectTemplate('onboarding')">Use Template</button>
-                            </div>
-
-                            <div class="template-card" data-template="b2b">
-                                <div class="template-header">
-                                    <div class="template-icon">🏢</div>
-                                    <div>
-                                        <div class="template-title">B2B Sales Process</div>
-                                        <div class="template-flow">Contact → Demo → Close</div>
-                                        <div class="template-meta">
-                                            <span>6 steps</span> • <span>Complex process</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="template-description">
-                                    Enterprise sales funnel tracking from initial contact through qualification to deal closure.
-                                </div>
-                                <button class="template-button" onclick="selectTemplate('b2b')">Use Template</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Funnel Preview -->
-                    <div class="builder-section" id="previewSection" style="display: none;">
-                        <h4>Funnel Preview</h4>
-                        <div id="funnelPreview" class="funnel-preview">
-                            <!-- Preview content will be generated -->
-                        </div>
-                    </div>
-
-                    <!-- Save Actions -->
-                    <div class="builder-actions">
-                        <button type="button" id="saveFunnelBtn" class="btn-primary">Save Custom Funnel</button>
-                        <button type="button" id="saveTemplateBtn" class="btn-secondary">Save as Template</button>
-                        <button type="button" id="cancelBuilderBtn" class="btn-outline">Cancel</button>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -2262,7 +2667,22 @@
             initializeTabs();
             loadFunnelSummaries();
             loadFunnelConfigs();
+            initializeAutoPreview();
         });
+
+        function initializeAutoPreview() {
+            // Auto-generate preview when funnel name or description changes
+            const funnelNameInput = document.getElementById('funnelName');
+            const funnelDescInput = document.getElementById('funnelDescription');
+            
+            if (funnelNameInput) {
+                funnelNameInput.addEventListener('input', generateFunnelPreview);
+            }
+            
+            if (funnelDescInput) {
+                funnelDescInput.addEventListener('input', generateFunnelPreview);
+            }
+        }
 
         function initializeTabs() {
             const tabs = document.querySelectorAll('.funnel-tab');
@@ -2402,8 +2822,27 @@
         }
 
         function generateFunnelVisualization(funnel) {
-            const stepsHtml = funnel.steps.map(step => {
-                const conversionClass = getStepConversionClass(step.conversionRate);
+            // Ensure steps are sorted by step order for correct sequence
+            const sortedSteps = [...funnel.steps].sort((a, b) => a.step - b.step);
+            
+            // Calculate step-to-step conversion rates (not absolute rates)
+            const stepsWithCorrectRates = sortedSteps.map((step, index) => {
+                let stepConversionRate = 100; // First step is always 100%
+                
+                if (index > 0) {
+                    const previousStep = sortedSteps[index - 1];
+                    stepConversionRate = previousStep.users > 0 ? 
+                        ((step.users / previousStep.users) * 100) : 0;
+                }
+                
+                return {
+                    ...step,
+                    stepToStepConversionRate: parseFloat(stepConversionRate.toFixed(1))
+                };
+            });
+            
+            const stepsHtml = stepsWithCorrectRates.map(step => {
+                const conversionClass = getStepConversionClass(step.stepToStepConversionRate);
                 const isLastStep = step.step === funnel.steps.length;
                 
                 return `
@@ -2418,7 +2857,7 @@
                             </div>
                             <div class="step-metrics">
                                 <div class="step-users">${step.users.toLocaleString()} users</div>
-                                <div class="step-conversion ${conversionClass}">${step.conversionRate}%</div>
+                                <div class="step-conversion ${conversionClass}">${step.stepToStepConversionRate}%</div>
                             </div>
                         </div>
                         ${!isLastStep && step.losses > 0 ? `
@@ -3443,6 +3882,648 @@
 
         function reorderSteps() {
             alert('Reorder Steps functionality will be implemented in the next iteration.');
+        }
+
+        // Configuration Step-by-Step Navigation
+        let currentConfigStep = 1;
+        let selectedTemplate = null;
+        let configuredSteps = [];
+
+        function selectTemplateStep(templateType) {
+            selectedTemplate = templateType;
+            const templateData = getTemplateData(templateType);
+            
+            // Update template selection visual feedback
+            document.querySelectorAll('.template-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.querySelector(`[data-template="${templateType}"]`).classList.add('selected');
+            
+            // Pre-fill template data
+            document.getElementById('funnelName').value = templateData.name;
+            document.getElementById('funnelDescription').value = templateData.description;
+            
+            // Show template info in step 2
+            const templateInfo = document.getElementById('template-info');
+            const templateDetails = document.getElementById('template-details');
+            templateInfo.style.display = 'block';
+            templateDetails.innerHTML = `
+                <p><strong>Expected Conversion Rate:</strong> ${templateData.expectedConversion}</p>
+                <p><strong>Typical Drop-off Point:</strong> ${templateData.dropoffPoint}</p>
+                <p><strong>Recommended For:</strong> ${templateData.recommendedFor}</p>
+            `;
+            
+            // Pre-configure steps from template
+            configuredSteps = templateData.steps.map((step, index) => ({
+                ...step,
+                id: `step-${index + 1}`,
+                stepNumber: index + 1
+            }));
+            
+            nextStep();
+        }
+
+        function startCustomStep() {
+            selectedTemplate = 'custom';
+            
+            // Update visual feedback
+            document.querySelectorAll('.template-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.querySelector(`[data-template="custom"]`).classList.add('selected');
+            
+            // Clear form
+            document.getElementById('funnelName').value = '';
+            document.getElementById('funnelDescription').value = '';
+            document.getElementById('template-info').style.display = 'none';
+            
+            // Clear configured steps
+            configuredSteps = [];
+            
+            nextStep();
+        }
+
+        function nextStep() {
+            if (currentConfigStep < 4) {
+                // Validate current step
+                if (!validateCurrentStep()) {
+                    return;
+                }
+                
+                // Hide current step
+                document.getElementById(`config-step-${currentConfigStep}`).style.display = 'none';
+                updateStepProgress(currentConfigStep, 'completed');
+                
+                // Show next step
+                currentConfigStep++;
+                document.getElementById(`config-step-${currentConfigStep}`).style.display = 'block';
+                updateStepProgress(currentConfigStep, 'active');
+                
+                // Update step content based on what step we're entering
+                if (currentConfigStep === 3) {
+                    loadStepsIntoBuilder();
+                } else if (currentConfigStep === 4) {
+                    generateFunnelPreview();
+                }
+            }
+        }
+
+        function previousStep() {
+            if (currentConfigStep > 1) {
+                // Hide current step
+                document.getElementById(`config-step-${currentConfigStep}`).style.display = 'none';
+                updateStepProgress(currentConfigStep, '');
+                
+                // Show previous step
+                currentConfigStep--;
+                document.getElementById(`config-step-${currentConfigStep}`).style.display = 'block';
+                updateStepProgress(currentConfigStep, 'active');
+            }
+        }
+
+        function validateCurrentStep() {
+            if (currentConfigStep === 1) {
+                return selectedTemplate !== null;
+            } else if (currentConfigStep === 2) {
+                const name = document.getElementById('funnelName').value.trim();
+                if (!name) {
+                    alert('Please enter a funnel name');
+                    return false;
+                }
+                return true;
+            } else if (currentConfigStep === 3) {
+                if (configuredSteps.length === 0) {
+                    alert('Please add at least one step');
+                    return false;
+                }
+                return true;
+            }
+            return true;
+        }
+
+        function updateStepProgress(stepNumber, status) {
+            const dot = document.querySelector(`.progress-dot[data-step="${stepNumber}"]`);
+            const stepNumber_element = document.querySelector(`#config-step-${stepNumber} .config-step-number`);
+            
+            if (dot) {
+                dot.className = 'progress-dot';
+                if (status) {
+                    dot.classList.add(status);
+                }
+            }
+            
+            if (stepNumber_element) {
+                stepNumber_element.className = 'config-step-number';
+                if (status) {
+                    stepNumber_element.classList.add(status);
+                }
+            }
+            
+            // Update progress lines
+            const lines = document.querySelectorAll('.progress-line');
+            lines.forEach((line, index) => {
+                if (index < stepNumber - 1 && status === 'completed') {
+                    line.classList.add('completed');
+                } else if (index >= stepNumber - 1) {
+                    line.classList.remove('completed');
+                }
+            });
+        }
+
+        function loadStepsIntoBuilder() {
+            const builder = document.getElementById('stepsBuilder');
+            builder.innerHTML = '';
+            
+            if (configuredSteps.length === 0) {
+                builder.innerHTML = '<div style="text-align: center; color: #999; font-style: italic;">No steps added yet. Click "Add Step" to begin.</div>';
+                // Auto-generate preview for empty state
+                generateFunnelPreview();
+                return;
+            }
+            
+            configuredSteps.forEach((step, index) => {
+                const stepHtml = createStepBuilderHTML(step, index + 1);
+                builder.insertAdjacentHTML('beforeend', stepHtml);
+            });
+            
+            // Auto-generate preview whenever steps are loaded/updated
+            generateFunnelPreview();
+        }
+
+        function createStepBuilderHTML(step, stepNumber) {
+            const ga4EventOptions = getGA4EventOptions(step.event);
+            const eventCategory = getEventCategory(step.event);
+            
+            return `
+                <div class="clean-step-card" data-step="${stepNumber}" draggable="true" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="dragDrop(event)" ondragend="dragEnd(event)">
+                    <div class="clean-step-header">
+                        <div class="step-title">Step ${stepNumber}</div>
+                        <div class="step-controls">
+                            <button type="button" class="drag-handle" title="Drag to reorder">⋮</button>
+                            <button type="button" class="delete-step" onclick="removeStep(${stepNumber - 1})" title="Delete step">✕</button>
+                        </div>
+                    </div>
+                    <div class="clean-step-body">
+                        <div class="step-field-row">
+                            <div class="step-field">
+                                <label class="field-label">Step Name</label>
+                                <input type="text" value="${step.name}" class="clean-input" placeholder="e.g. Landing Page" maxlength="50" onchange="updateStepData(${stepNumber - 1}, 'name', this.value)" required>
+                            </div>
+                            <div class="step-field">
+                                <label class="field-label">GA4 Event Type</label>
+                                <select class="clean-select" onchange="updateStepEventData(${stepNumber - 1}, this.value)" required>
+                                    ${ga4EventOptions}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="step-field-row">
+                            <div class="step-field">
+                                <label class="field-label">Description</label>
+                                <input type="text" value="${step.description || ''}" class="clean-input" placeholder="What happens in this step?" maxlength="200" onchange="updateStepData(${stepNumber - 1}, 'description', this.value)">
+                            </div>
+                            <div class="step-field">
+                                <label class="field-label">Category</label>
+                                <input type="text" value="${eventCategory}" class="clean-input category-readonly" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getGA4EventOptions(selectedEvent) {
+            const eventCategories = {
+                'Engagement Events': [
+                    { value: 'page_view', label: 'Page View', desc: 'User views a page' },
+                    { value: 'scroll', label: 'Scroll Event', desc: 'User scrolls on page' },
+                    { value: 'click', label: 'Click Event', desc: 'User clicks element' },
+                    { value: 'file_download', label: 'File Download', desc: 'User downloads file' },
+                    { value: 'video_start', label: 'Video Start', desc: 'User starts video' },
+                    { value: 'video_complete', label: 'Video Complete', desc: 'User completes video' }
+                ],
+                'User Actions': [
+                    { value: 'sign_up', label: 'User Registration', desc: 'User creates account' },
+                    { value: 'login', label: 'User Login', desc: 'User logs in' },
+                    { value: 'form_start', label: 'Form Start', desc: 'User begins form' },
+                    { value: 'form_submit', label: 'Form Submit', desc: 'User submits form' },
+                    { value: 'search', label: 'Search', desc: 'User performs search' },
+                    { value: 'share', label: 'Share Content', desc: 'User shares content' }
+                ],
+                'E-commerce': [
+                    { value: 'view_item', label: 'Product View', desc: 'User views product' },
+                    { value: 'add_to_cart', label: 'Add to Cart', desc: 'User adds item to cart' },
+                    { value: 'remove_from_cart', label: 'Remove from Cart', desc: 'User removes item' },
+                    { value: 'begin_checkout', label: 'Begin Checkout', desc: 'User starts checkout' },
+                    { value: 'purchase', label: 'Purchase', desc: 'User completes purchase' }
+                ],
+                'Conversion Events': [
+                    { value: 'generate_lead', label: 'Generate Lead', desc: 'Lead generated' },
+                    { value: 'contact', label: 'Contact', desc: 'User makes contact' },
+                    { value: 'request_quote', label: 'Request Quote', desc: 'User requests quote' },
+                    { value: 'subscribe', label: 'Subscribe', desc: 'User subscribes' }
+                ],
+                'App Events': [
+                    { value: 'app_install', label: 'App Install', desc: 'User installs app' },
+                    { value: 'first_open', label: 'First Open', desc: 'User opens app first time' },
+                    { value: 'profile_complete', label: 'Profile Complete', desc: 'User completes profile' },
+                    { value: 'feature_use', label: 'Feature Use', desc: 'User engages with feature' }
+                ],
+                'B2B Events': [
+                    { value: 'lead_contact', label: 'Lead Contact', desc: 'Prospect makes contact' },
+                    { value: 'lead_qualify', label: 'Lead Qualify', desc: 'Lead is qualified' },
+                    { value: 'demo_schedule', label: 'Demo Schedule', desc: 'Demo is scheduled' },
+                    { value: 'demo_complete', label: 'Demo Complete', desc: 'Demo is completed' },
+                    { value: 'proposal_send', label: 'Proposal Send', desc: 'Proposal is sent' },
+                    { value: 'deal_close', label: 'Deal Close', desc: 'Deal is closed' }
+                ]
+            };
+
+            let optionsHtml = '<option value="">Select GA4 Event...</option>';
+            
+            // Add category icons for better visual organization
+            const categoryIcons = {
+                'Engagement Events': '👀',
+                'User Actions': '👤', 
+                'E-commerce': '🛒',
+                'Conversion Events': '💰',
+                'App Events': '📱',
+                'B2B Events': '🏢'
+            };
+
+            for (const [category, events] of Object.entries(eventCategories)) {
+                const icon = categoryIcons[category] || '📊';
+                optionsHtml += `<optgroup label="${icon} ${category}">`;
+                events.forEach(event => {
+                    const selected = event.value === selectedEvent ? 'selected' : '';
+                    optionsHtml += `<option value="${event.value}" ${selected} title="${event.desc}">${event.label}</option>`;
+                });
+                optionsHtml += '</optgroup>';
+            }
+            
+            return optionsHtml;
+        }
+
+        function getEventCategory(eventType) {
+            const categoryMap = {
+                'page_view': 'Engagement',
+                'scroll': 'Engagement', 
+                'click': 'Engagement',
+                'file_download': 'Engagement',
+                'video_start': 'Engagement',
+                'sign_up': 'Conversion',
+                'login': 'User',
+                'form_start': 'User',
+                'form_submit': 'User',
+                'view_item': 'E-commerce',
+                'add_to_cart': 'E-commerce',
+                'remove_from_cart': 'E-commerce',
+                'begin_checkout': 'E-commerce',
+                'purchase': 'Conversion',
+                'generate_lead': 'Conversion',
+                'contact': 'Conversion',
+                'request_quote': 'Conversion',
+                'subscribe': 'Conversion',
+                'app_install': 'Acquisition',
+                'first_open': 'Engagement',
+                'profile_complete': 'User',
+                'feature_use': 'Engagement',
+                'lead_contact': 'Acquisition',
+                'lead_qualify': 'User',
+                'demo_schedule': 'Engagement',
+                'demo_complete': 'Engagement',
+                'proposal_send': 'Conversion',
+                'deal_close': 'Conversion'
+            };
+            return categoryMap[eventType] || 'Other';
+        }
+
+        function updateStepEventData(stepIndex, eventType) {
+            if (configuredSteps[stepIndex]) {
+                configuredSteps[stepIndex].event = eventType;
+                // Update category field in UI
+                const stepItem = document.querySelector(`.funnel-step-item[data-step="${stepIndex + 1}"]`);
+                if (stepItem) {
+                    const categoryInput = stepItem.querySelector('input[readonly]');
+                    if (categoryInput) {
+                        categoryInput.value = getEventCategory(eventType);
+                    }
+                }
+            }
+        }
+
+        function addStep() {
+            const newStep = {
+                id: `step-${configuredSteps.length + 1}`,
+                name: `Step ${configuredSteps.length + 1}`,
+                event: 'page_view',
+                description: '',
+                stepNumber: configuredSteps.length + 1
+            };
+            
+            configuredSteps.push(newStep);
+            loadStepsIntoBuilder();
+        }
+
+        function removeStep(stepIndex) {
+            if (configuredSteps.length <= 1) {
+                alert('You need at least one step in your funnel');
+                return;
+            }
+            
+            configuredSteps.splice(stepIndex, 1);
+            
+            // Renumber remaining steps
+            configuredSteps.forEach((step, index) => {
+                step.stepNumber = index + 1;
+                step.id = `step-${index + 1}`;
+            });
+            
+            loadStepsIntoBuilder();
+        }
+
+        function updateStepData(stepIndex, field, value) {
+            if (configuredSteps[stepIndex]) {
+                configuredSteps[stepIndex][field] = value;
+            }
+        }
+
+        function moveStepUp(stepIndex) {
+            if (stepIndex <= 0) return; // Can't move first step up
+            
+            // Swap steps
+            const temp = configuredSteps[stepIndex];
+            configuredSteps[stepIndex] = configuredSteps[stepIndex - 1];
+            configuredSteps[stepIndex - 1] = temp;
+            
+            // Update step numbers
+            configuredSteps.forEach((step, index) => {
+                step.stepNumber = index + 1;
+                step.id = `step-${index + 1}`;
+            });
+            
+            loadStepsIntoBuilder();
+        }
+
+        function moveStepDown(stepIndex) {
+            if (stepIndex >= configuredSteps.length - 1) return; // Can't move last step down
+            
+            // Swap steps
+            const temp = configuredSteps[stepIndex];
+            configuredSteps[stepIndex] = configuredSteps[stepIndex + 1];
+            configuredSteps[stepIndex + 1] = temp;
+            
+            // Update step numbers
+            configuredSteps.forEach((step, index) => {
+                step.stepNumber = index + 1;
+                step.id = `step-${index + 1}`;
+            });
+            
+            loadStepsIntoBuilder();
+        }
+
+        // Drag and Drop functionality
+        let draggedElement = null;
+        let draggedIndex = null;
+
+        function dragStart(e) {
+            draggedElement = e.currentTarget;
+            draggedIndex = parseInt(draggedElement.getAttribute('data-step')) - 1;
+            
+            // Add visual feedback
+            draggedElement.style.opacity = '0.5';
+            draggedElement.classList.add('dragging');
+            
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/html', draggedElement.outerHTML);
+        }
+
+        function dragOver(e) {
+            if (e.preventDefault) e.preventDefault();
+            
+            const draggedOver = e.currentTarget;
+            const draggedOverIndex = parseInt(draggedOver.getAttribute('data-step')) - 1;
+            
+            // Don't allow dropping on self
+            if (draggedIndex === draggedOverIndex) return;
+            
+            // Add visual feedback
+            draggedOver.classList.add('drag-over');
+            
+            e.dataTransfer.dropEffect = 'move';
+            return false;
+        }
+
+        function dragDrop(e) {
+            if (e.stopPropagation) e.stopPropagation();
+            
+            const droppedOn = e.currentTarget;
+            const droppedOnIndex = parseInt(droppedOn.getAttribute('data-step')) - 1;
+            
+            if (draggedIndex !== droppedOnIndex) {
+                // Reorder the steps array
+                const draggedStep = configuredSteps[draggedIndex];
+                configuredSteps.splice(draggedIndex, 1);
+                configuredSteps.splice(droppedOnIndex, 0, draggedStep);
+                
+                // Update step numbers
+                configuredSteps.forEach((step, index) => {
+                    step.stepNumber = index + 1;
+                    step.id = `step-${index + 1}`;
+                });
+                
+                // Reload the builder
+                loadStepsIntoBuilder();
+            }
+            
+            return false;
+        }
+
+        function dragEnd(e) {
+            // Clean up visual feedback
+            const allCards = document.querySelectorAll('.clean-step-card');
+            allCards.forEach(card => {
+                card.style.opacity = '1';
+                card.classList.remove('dragging', 'drag-over');
+            });
+            
+            draggedElement = null;
+            draggedIndex = null;
+        }
+
+        function generateFunnelPreview() {
+            const funnelName = document.getElementById('funnelName').value || 'Untitled Funnel';
+            const funnelDescription = document.getElementById('funnelDescription').value || 'No description provided';
+            const previewContainer = document.getElementById('funnelPreview');
+            
+            if (configuredSteps.length === 0) {
+                previewContainer.innerHTML = `
+                    <div class="preview-empty">
+                        <h3>Preview Your Funnel</h3>
+                        <p>Add steps to see your funnel preview here</p>
+                        <div class="preview-empty-icon">📊</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Generate visual flow diagram
+            const flowDiagram = configuredSteps.map((step, index) => {
+                const eventCategory = getEventCategory(step.event);
+                const categoryIcon = {
+                    'Engagement Events': '👀',
+                    'User Events': '👤', 
+                    'E-commerce Events': '🛒',
+                    'Conversion Events': '💰',
+                    'App Events': '📱',
+                    'B2B Events': '🏢'
+                }[eventCategory] || '📊';
+                
+                return `
+                    <div class="preview-step-flow">
+                        <div class="preview-step-visual">
+                            <div class="preview-step-icon">${categoryIcon}</div>
+                            <div class="preview-step-number">${index + 1}</div>
+                        </div>
+                        <div class="preview-step-details">
+                            <div class="preview-step-name">${step.name}</div>
+                            <div class="preview-step-event">
+                                <span class="event-type">${step.event}</span>
+                                <span class="event-category">${eventCategory}</span>
+                            </div>
+                            ${step.description ? `<div class="preview-step-desc">${step.description}</div>` : ''}
+                        </div>
+                        ${index < configuredSteps.length - 1 ? `
+                            <div class="preview-flow-arrow">
+                                <div class="arrow-line"></div>
+                                <div class="arrow-head">▼</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+            
+            // Calculate funnel metrics preview
+            const eventTypes = [...new Set(configuredSteps.map(s => s.event))];
+            const duplicateEvents = configuredSteps.length - eventTypes.length;
+            
+            previewContainer.innerHTML = `
+                <div class="preview-header">
+                    <h3>🎯 ${funnelName}</h3>
+                    <p>${funnelDescription}</p>
+                </div>
+                
+                <div class="preview-flow-diagram">
+                    ${flowDiagram}
+                </div>
+                
+                <div class="preview-metrics-grid">
+                    <div class="preview-metric">
+                        <div class="metric-value">${configuredSteps.length}</div>
+                        <div class="metric-label">Total Steps</div>
+                    </div>
+                    <div class="preview-metric">
+                        <div class="metric-value">${eventTypes.length}</div>
+                        <div class="metric-label">Unique Events</div>
+                    </div>
+                    <div class="preview-metric ${duplicateEvents > 0 ? 'warning' : ''}">
+                        <div class="metric-value">${duplicateEvents}</div>
+                        <div class="metric-label">Duplicate Events</div>
+                    </div>
+                </div>
+                
+                <div class="preview-summary">
+                    <div class="summary-row">
+                        <strong>Template Used:</strong> 
+                        <span class="template-badge">${selectedTemplate === 'custom' ? 'Custom Build' : selectedTemplate}</span>
+                    </div>
+                    <div class="summary-row">
+                        <strong>Event Types:</strong> 
+                        <span class="event-list">${eventTypes.join(', ')}</span>
+                    </div>
+                    ${duplicateEvents > 0 ? `
+                        <div class="summary-warning">
+                            ⚠️ Warning: You have duplicate events which may affect funnel accuracy
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function saveFunnel() {
+            const funnelName = document.getElementById('funnelName').value;
+            const funnelDescription = document.getElementById('funnelDescription').value;
+            
+            if (!funnelName.trim()) {
+                alert('Please enter a funnel name');
+                return;
+            }
+            
+            if (configuredSteps.length === 0) {
+                alert('Please add at least one step');
+                return;
+            }
+            
+            // Simulate saving to backend
+            alert(`✅ Funnel "${funnelName}" saved successfully!\n\nSteps: ${configuredSteps.map(s => s.name).join(' → ')}\n\nNote: This is a demo feature. In the full version, this would be saved to the database and available in the Overview tab.`);
+            
+            // Reset the configuration
+            resetConfiguration();
+        }
+
+        function saveAsTemplate() {
+            const funnelName = document.getElementById('funnelName').value;
+            
+            if (!funnelName.trim()) {
+                alert('Please enter a funnel name to save as template');
+                return;
+            }
+            
+            if (configuredSteps.length === 0) {
+                alert('Please add at least one step');
+                return;
+            }
+            
+            alert(`📄 Template "${funnelName}" saved successfully!\n\nThis template will be available for future funnel creation.\n\nSteps included: ${configuredSteps.map(s => s.name).join(', ')}`);
+        }
+
+        function resetConfiguration() {
+            currentConfigStep = 1;
+            selectedTemplate = null;
+            configuredSteps = [];
+            
+            // Reset form
+            document.getElementById('funnelName').value = '';
+            document.getElementById('funnelDescription').value = '';
+            
+            // Hide all steps except step 1
+            for (let i = 2; i <= 4; i++) {
+                document.getElementById(`config-step-${i}`).style.display = 'none';
+            }
+            document.getElementById('config-step-1').style.display = 'block';
+            
+            // Reset progress indicators
+            document.querySelectorAll('.progress-dot').forEach(dot => {
+                dot.className = 'progress-dot';
+            });
+            document.querySelector('.progress-dot[data-step="1"]').classList.add('active');
+            
+            document.querySelectorAll('.progress-line').forEach(line => {
+                line.classList.remove('completed');
+            });
+            
+            // Clear template selection
+            document.querySelectorAll('.template-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Reset step numbers
+            document.querySelectorAll('.config-step-number').forEach(num => {
+                num.className = 'config-step-number';
+            });
+            document.querySelector('#config-step-1 .config-step-number').classList.add('active');
+            
+            // Clear steps builder
+            document.getElementById('stepsBuilder').innerHTML = '<div style="text-align: center; color: #999; font-style: italic;">No steps added yet. Click "Add Step" to begin.</div>';
         }
 
         function showError(message) {
