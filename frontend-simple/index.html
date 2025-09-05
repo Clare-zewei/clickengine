@@ -16,14 +16,19 @@
 
     <nav>
         <div class="container">
-            <ul>
-                <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
-                <li><a href="#campaigns" class="nav-link">Campaigns</a></li>
-                <li><a href="#channels" class="nav-link">Marketing Channels</a></li>
-                <li><a href="analytics.html" class="nav-link">Analytics Reports</a></li>
-                <li><a href="ga4.html" class="nav-link">GA4 Integration</a></li>
-                <li><a href="funnel.html" class="nav-link">Funnel Analysis</a></li>
-            </ul>
+            <button class="nav-hamburger" id="navHamburger">
+                ☰
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#dashboard" class="nav-link active" data-tooltip="Main dashboard with KPI overview">Dashboard</a></li>
+                    <li><a href="#campaigns" class="nav-link" data-tooltip="Manage marketing campaigns">Campaigns</a></li>
+                    <li><a href="#channels" class="nav-link" data-tooltip="Configure marketing channels">Marketing Channels</a></li>
+                    <li><a href="analytics.html" class="nav-link" data-tooltip="Detailed analytics reports">Analytics Reports</a></li>
+                    <li><a href="ga4.html" class="nav-link" data-tooltip="Google Analytics 4 integration">GA4 Integration</a></li>
+                    <li><a href="funnel.html" class="nav-link" data-tooltip="Conversion funnel analysis">Funnel Analysis</a></li>
+                </ul>
+            </div>
         </div>
     </nav>
 
@@ -31,26 +36,106 @@
         <!-- Dashboard Page -->
         <div id="dashboard" class="page active">
             <h2>Dashboard</h2>
+            <!-- Primary KPI Area -->
             <div class="stats-grid">
-                <div class="stat-card">
-                    <h3>Total Campaigns</h3>
-                    <div class="stat-value" id="totalCampaigns">0</div>
+                <div class="stat-card primary-kpi">
+                    <h3>Overall ROI</h3>
+                    <div class="stat-value" id="overallROI">255.4%</div>
+                    <div class="stat-trend positive">
+                        <span class="trend-arrow">↗</span>
+                        <span class="trend-text">+23%</span>
+                    </div>
+                    <div class="stat-desc">Overall efficiency of marketing investment</div>
                 </div>
-                <div class="stat-card">
-                    <h3>Active Campaigns</h3>
-                    <div class="stat-value" id="activeCampaigns">0</div>
+                <div class="stat-card primary-kpi">
+                    <h3>Average CAC</h3>
+                    <div class="stat-value" id="averageCAC">$41.56</div>
+                    <div class="stat-trend positive">
+                        <span class="trend-arrow">↘</span>
+                        <span class="trend-text">-$8</span>
+                    </div>
+                    <div class="stat-desc">Average cost to acquire one new customer</div>
                 </div>
-                <div class="stat-card">
-                    <h3>Total Budget</h3>
-                    <div class="stat-value" id="totalBudget">$0</div>
+                <div class="stat-card primary-kpi">
+                    <h3>Registration Rate</h3>
+                    <div class="stat-value" id="registrationRate">2.89%</div>
+                    <div class="stat-trend positive">
+                        <span class="trend-arrow">↗</span>
+                        <span class="trend-text">+0.3%</span>
+                    </div>
+                    <div class="stat-desc">Conversion rate from ad clicks to registrations</div>
                 </div>
-                <div class="stat-card">
-                    <h3>Total Spent</h3>
-                    <div class="stat-value" id="totalSpent">$0</div>
+                <div class="stat-card primary-kpi">
+                    <h3>Payment Conversion Rate</h3>
+                    <div class="stat-value" id="paymentConversionRate">28.85%</div>
+                    <div class="stat-trend positive">
+                        <span class="trend-arrow">↗</span>
+                        <span class="trend-text">+2.1%</span>
+                    </div>
+                    <div class="stat-desc">Conversion rate from registration to payment</div>
+                </div>
+            </div>
+
+            <!-- Secondary Metrics Area -->
+            <div class="secondary-stats">
+                <div class="secondary-stat-card">
+                    <div class="secondary-stat-label">Active Marketing Campaigns</div>
+                    <div class="secondary-stat-value">5 <span class="secondary-stat-total">(out of 9 total)</span></div>
+                </div>
+                <div class="secondary-stat-card">
+                    <div class="secondary-stat-label">Budget Execution Progress</div>
+                    <div class="secondary-stat-value">63.8% <span class="secondary-stat-total">($77,269 / $121,000)</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 63.8%"></div>
+                    </div>
+                </div>
+                <div class="secondary-stat-card">
+                    <div class="secondary-stat-label">Pending Alerts</div>
+                    <div class="secondary-stat-value alert-warning">3 <span class="secondary-stat-total">(medium priority)</span></div>
                 </div>
             </div>
 
             <!-- Basic Analytics Charts -->
+            <!-- Top Channel Performance Rankings -->
+            <div class="channel-rankings-section">
+                <h3>🏆 Top Channel Performance Rankings</h3>
+                <div class="channel-rankings">
+                    <div class="channel-rank-item rank-1">
+                        <div class="rank-number">1</div>
+                        <div class="channel-info">
+                            <div class="channel-name">LinkedIn Ads</div>
+                            <div class="channel-metrics">
+                                <span class="metric-item roi-excellent">ROI: 289%</span>
+                                <span class="metric-item cac-good">CAC: $29.69</span>
+                                <span class="status-badge status-excellent">Excellent</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="channel-rank-item rank-2">
+                        <div class="rank-number">2</div>
+                        <div class="channel-info">
+                            <div class="channel-name">Google Ads</div>
+                            <div class="channel-metrics">
+                                <span class="metric-item roi-good">ROI: 261%</span>
+                                <span class="metric-item cac-good">CAC: $41.07</span>
+                                <span class="status-badge status-good">Good</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="channel-rank-item rank-3">
+                        <div class="rank-number">3</div>
+                        <div class="channel-info">
+                            <div class="channel-name">Facebook Ads</div>
+                            <div class="channel-metrics">
+                                <span class="metric-item roi-warning">ROI: 189%</span>
+                                <span class="metric-item cac-warning">CAC: $52.33</span>
+                                <span class="status-badge status-warning">Needs Attention</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="charts-section">
                 <h3>📊 Basic Analytics - Phase 2</h3>
                 <div class="charts-grid">
