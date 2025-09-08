@@ -1974,6 +1974,212 @@
             background: #5a6268;
         }
 
+        /* Analysis Page - Enhanced Visual Design */
+        .step-container {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            margin: 8px 0;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .step-container:hover {
+            border-color: #6366f1;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+        }
+
+        .step-container.critical-dropoff {
+            border-left: 4px solid #ef4444;
+            background: #fef2f2;
+        }
+
+        .step-number {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 16px;
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            background: #6366f1;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 2px 4px rgba(99, 102, 241, 0.2);
+        }
+
+        .step-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .step-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .step-name {
+            color: #1f2937;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .event-tag {
+            background: #3b82f6;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .step-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+        }
+
+        .user-count {
+            color: #1f2937;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .conversion-rate {
+            font-size: 14px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        /* Color coding for conversion rates */
+        .conversion-rate.excellent {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .conversion-rate.good {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .conversion-rate.warning {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .conversion-rate.poor {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* Visual Separators */
+        .step-separator {
+            display: flex;
+            justify-content: center;
+            margin: 4px 0;
+        }
+
+        .separator-arrow {
+            width: 24px;
+            height: 24px;
+            color: #9ca3af;
+        }
+
+        /* Loss Indicators */
+        .loss-indicator {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 8px 12px;
+            margin: 4px 0 12px 44px;
+            border-radius: 0 4px 4px 0;
+            font-size: 13px;
+            color: #dc2626;
+        }
+
+        .loss-indicator.critical-loss {
+            background: #fee2e2;
+            border-left-color: #dc2626;
+            font-weight: 600;
+        }
+
+        .loss-text {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .loss-icon {
+            font-size: 16px;
+        }
+
+        .critical-badge {
+            background: #dc2626;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        /* Mobile Responsive for Analysis Steps */
+        @media (max-width: 768px) {
+            .step-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 16px;
+            }
+            
+            .step-number {
+                margin-right: 0;
+                margin-bottom: 8px;
+            }
+            
+            .step-left {
+                width: 100%;
+            }
+            
+            .step-right {
+                align-items: flex-start;
+                width: 100%;
+            }
+            
+            .event-tag {
+                font-size: 11px;
+                padding: 3px 8px;
+            }
+            
+            .loss-indicator {
+                margin-left: 0;
+                margin-bottom: 16px;
+            }
+            
+            .step-separator {
+                margin: 8px 0;
+            }
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .config-step-container {
@@ -2308,6 +2514,31 @@
     </style>
 </head>
 <body>
+    <header>
+        <div class="container">
+            <h1>🚀 Click Engine</h1>
+            <p>Marketing Analytics System</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <button class="nav-hamburger" id="navHamburger">
+                ☰
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="index.html" class="nav-link" data-tooltip="Main dashboard with KPI overview">Dashboard</a></li>
+                    <li><a href="index.html#campaigns" class="nav-link" data-tooltip="Manage marketing campaigns">Campaigns</a></li>
+                    <li><a href="index.html#channels" class="nav-link" data-tooltip="Configure marketing channels">Marketing Channels</a></li>
+                    <li><a href="analytics.html" class="nav-link" data-tooltip="Detailed analytics reports">Analytics Reports</a></li>
+                    <li><a href="ga4.html" class="nav-link" data-tooltip="Google Analytics 4 integration">GA4 Integration</a></li>
+                    <li><a href="funnel.html" class="nav-link active" data-tooltip="Conversion funnel analysis">Funnel Analysis</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
     <div class="funnel-container">
         <div class="funnel-header">
             <h1>🔄 Funnel Analysis</h1>
@@ -2821,6 +3052,27 @@
             }
         }
 
+        // Event display name mapping for better readability
+        function getEventDisplayName(eventType) {
+            const eventDisplayNames = {
+                'click': 'Click',
+                'page_view': 'Page View',
+                'sign_up': 'Sign Up',
+                'login': 'Login',
+                'trial_start': 'Trial Start',
+                'purchase': 'Purchase',
+                'form_start': 'Form Start',
+                'form_submit': 'Form Submit',
+                'user_engagement': 'User Engagement',
+                'search': 'Search',
+                'email_verify': 'Email Verify',
+                'file_download': 'Download',
+                'video_start': 'Video Start',
+                'subscribe': 'Subscribe'
+            };
+            return eventDisplayNames[eventType] || eventType;
+        }
+
         function generateFunnelVisualization(funnel) {
             // Ensure steps are sorted by step order for correct sequence
             const sortedSteps = [...funnel.steps].sort((a, b) => a.step - b.step);
@@ -2841,31 +3093,43 @@
                 };
             });
             
-            const stepsHtml = stepsWithCorrectRates.map(step => {
+            const stepsHtml = stepsWithCorrectRates.map((step, index) => {
                 const conversionClass = getStepConversionClass(step.stepToStepConversionRate);
                 const isLastStep = step.step === funnel.steps.length;
+                const isCriticalDropoff = step.losses > (funnel.totalUsers * 0.3); // 30% or more loss is critical
                 
                 return `
-                    <div class="funnel-step">
-                        <div class="step-header">
+                    <div class="step-container ${isCriticalDropoff ? 'critical-dropoff' : ''}">
+                        <div class="step-number">
+                            <div class="step-circle">${step.step}</div>
+                        </div>
+                        <div class="step-left">
                             <div class="step-info">
-                                <div class="step-number">${step.step}</div>
-                                <div>
-                                    <div class="step-name">${step.name}</div>
-                                    <span class="step-event">(${step.event})</span>
-                                </div>
-                            </div>
-                            <div class="step-metrics">
-                                <div class="step-users">${step.users.toLocaleString()} users</div>
-                                <div class="step-conversion ${conversionClass}">${step.stepToStepConversionRate}%</div>
+                                <div class="step-name">${step.name}</div>
+                                <span class="event-tag">${getEventDisplayName(step.event)}</span>
                             </div>
                         </div>
-                        ${!isLastStep && step.losses > 0 ? `
-                            <div class="step-losses">
-                                📉 ${step.losses.toLocaleString()} users lost at this step (${((step.losses / funnel.totalUsers) * 100).toFixed(1)}% of total)
+                        <div class="step-right">
+                            <div class="user-count">${step.users.toLocaleString()} users</div>
+                            <div class="conversion-rate ${conversionClass}">${step.stepToStepConversionRate}%</div>
+                        </div>
+                    </div>
+                    ${!isLastStep ? `
+                        <div class="step-separator">
+                            <svg class="separator-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M19 12l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                        ${step.losses > 0 ? `
+                            <div class="loss-indicator ${isCriticalDropoff ? 'critical-loss' : ''}">
+                                <div class="loss-text">
+                                    <span class="loss-icon">📉</span>
+                                    <span>${step.losses.toLocaleString()} users lost (${((step.losses / funnel.totalUsers) * 100).toFixed(1)}% of total)</span>
+                                    ${isCriticalDropoff ? '<span class="critical-badge">⚠️ CRITICAL</span>' : ''}
+                                </div>
                             </div>
                         ` : ''}
-                    </div>
+                    ` : ''}
                 `;
             }).join('');
 
